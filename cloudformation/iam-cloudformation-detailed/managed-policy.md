@@ -98,7 +98,6 @@
         "backup:ListRestoreJobs",
         "backup:ListRestoreTestingPlans",
         "backup:ListTags",
-        "backup:ListTagsForResource",
         "batch:DescribeComputeEnvironments",
         "batch:DescribeJobDefinitions",
         "batch:DescribeJobQueues",
@@ -131,7 +130,6 @@
         "bedrock:GetFoundationModelAvailability",
         "bedrock:GetGuardrail",
         "bedrock:GetImportedModel",
-        "bedrock:GetInferenceProfile",
         "bedrock:GetKnowledgeBase",
         "bedrock:GetModelCustomizationJob",
         "bedrock:GetModelInvocationLoggingConfiguration",
@@ -198,7 +196,8 @@
         "codeguru-reviewer:ListRepositoryAssociations",
         "codeguru-reviewer:ListTagsForResource",
         "codepipeline:GetPipeline",
-        "codepipeline:ListPipelines"
+        "codepipeline:ListPipelines",
+        "codepipeline:ListTagsForResource"
       ]
     }
   ]
@@ -275,6 +274,7 @@
         "ec2:DescribeImageAttribute",
         "ec2:DescribeImages",
         "ec2:DescribeInstanceAttribute",
+        "ec2:DescribeInstanceImageMetadata",
         "ec2:DescribeInstances",
         "ec2:DescribeInternetGateways",
         "ec2:DescribeKeyPairs",
@@ -333,6 +333,7 @@
         "elasticache:DescribeCacheSubnetGroups",
         "elasticache:DescribeReplicationGroups",
         "elasticache:DescribeSnapshots",
+        "elasticache:DescribeUpdateActions",
         "elasticache:ListTagsForResource",
         "elasticfilesystem:DescribeFileSystemPolicy",
         "elasticfilesystem:DescribeFileSystems",
@@ -409,9 +410,7 @@
         "guardduty:GetDetector",
         "guardduty:GetFindings",
         "guardduty:ListDetectors",
-        "guardduty:ListFindings",
-        "guardduty:ListOrganizationAdminAccounts",
-        "guardduty:ListPublishingDestinations"
+        "guardduty:ListFindings"
       ]
     }
   ]
@@ -428,6 +427,8 @@
       "Effect": "Allow",
       "Resource": "*",
       "Action": [
+        "guardduty:ListOrganizationAdminAccounts",
+        "guardduty:ListPublishingDestinations",
         "health:DescribeAffectedEntities",
         "health:DescribeEventDetails",
         "health:DescribeEvents",
@@ -625,10 +626,7 @@
         "rds:DescribeDBProxyTargetGroups",
         "rds:DescribeDBProxyTargets",
         "rds:DescribeDBSnapshots",
-        "rds:DescribeDBSubnetGroups",
-        "rds:DescribeOptionGroups",
-        "redshift-serverless:ListEndpointAccess",
-        "redshift-serverless:ListNamespaces"
+        "rds:DescribeDBSubnetGroups"
       ]
     }
   ]
@@ -645,6 +643,9 @@
       "Effect": "Allow",
       "Resource": "*",
       "Action": [
+        "rds:DescribeOptionGroups",
+        "redshift-serverless:ListEndpointAccess",
+        "redshift-serverless:ListNamespaces",
         "redshift-serverless:ListRecoveryPoints",
         "redshift-serverless:ListSnapshots",
         "redshift-serverless:ListTagsForResource",
@@ -672,6 +673,11 @@
         "route53domains:GetDomainDetail",
         "route53domains:ListDomains",
         "route53domains:ListTagsForDomain",
+        "route53profiles:GetProfile",
+        "route53profiles:ListProfileAssociations",
+        "route53profiles:ListProfileResourceAssociations",
+        "route53profiles:ListProfiles",
+        "route53profiles:ListTagsForResource",
         "route53resolver:ListResolverRuleAssociations",
         "route53resolver:ListResolverRules",
         "route53resolver:ListTagsForResource",
@@ -824,15 +830,7 @@
         "storagegateway:ListTapePools",
         "storagegateway:ListTapes",
         "storagegateway:ListVolumes",
-        "tag:GetResources",
-        "transfer:DescribeServer",
-        "transfer:ListServers",
-        "transfer:ListTagsForResource",
-        "transfer:ListUsers",
-        "vpc-lattice:ListListeners",
-        "vpc-lattice:ListServiceNetworks",
-        "vpc-lattice:ListServiceNetworkServiceAssociations",
-        "vpc-lattice:ListServiceNetworkVpcAssociations"
+        "tag:GetResources"
       ]
     }
   ]
@@ -849,6 +847,14 @@
       "Effect": "Allow",
       "Resource": "*",
       "Action": [
+        "transfer:DescribeServer",
+        "transfer:ListServers",
+        "transfer:ListTagsForResource",
+        "transfer:ListUsers",
+        "vpc-lattice:ListListeners",
+        "vpc-lattice:ListServiceNetworks",
+        "vpc-lattice:ListServiceNetworkServiceAssociations",
+        "vpc-lattice:ListServiceNetworkVpcAssociations",
         "vpc-lattice:ListServiceNetworkVpcEndpointAssociations",
         "vpc-lattice:ListServices",
         "vpc-lattice:ListTargetGroups",

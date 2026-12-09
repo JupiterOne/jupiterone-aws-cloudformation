@@ -204,6 +204,8 @@
         "route53:List*",
         "route53domains:Get*",
         "route53domains:List*",
+        "route53profiles:Get*",
+        "route53profiles:List*",
         "route53resolver:List*",
         "s3:Get*",
         "s3:List*",
