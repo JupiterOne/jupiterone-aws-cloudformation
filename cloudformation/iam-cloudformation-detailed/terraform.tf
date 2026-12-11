@@ -284,6 +284,7 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_2" {
         "devops-guru:ListInsights",
         "devops-guru:ListNotificationChannels",
         "directconnect:DescribeConnections",
+        "directconnect:DescribeDirectConnectGatewayAssociations",
         "directconnect:DescribeDirectConnectGateways",
         "directconnect:DescribeLags",
         "directconnect:DescribeVirtualInterfaces",
@@ -300,6 +301,8 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_2" {
         "dynamodb:ListTagsOfResource",
         "ec2:DescribeAddresses",
         "ec2:DescribeCustomerGateways",
+        "ec2:DescribeDhcpOptions",
+        "ec2:DescribeEgressOnlyInternetGateways",
         "ec2:DescribeFlowLogs",
         "ec2:DescribeHosts",
         "ec2:DescribeIamInstanceProfileAssociations",
@@ -309,6 +312,9 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_2" {
         "ec2:DescribeInstanceImageMetadata",
         "ec2:DescribeInstances",
         "ec2:DescribeInternetGateways",
+        "ec2:DescribeIpamPools",
+        "ec2:DescribeIpams",
+        "ec2:DescribeIpamScopes",
         "ec2:DescribeKeyPairs",
         "ec2:DescribeLaunchTemplates",
         "ec2:DescribeLaunchTemplateVersions",
@@ -328,6 +334,9 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_2" {
         "ec2:DescribeTransitGateways",
         "ec2:DescribeTransitGatewayVpcAttachments",
         "ec2:DescribeVolumes",
+        "ec2:DescribeVpcAttribute",
+        "ec2:DescribeVpcBlockPublicAccessExclusions",
+        "ec2:DescribeVpcBlockPublicAccessOptions",
         "ec2:DescribeVpcEndpointConnections",
         "ec2:DescribeVpcEndpoints",
         "ec2:DescribeVpcEndpointServiceConfigurations",
@@ -339,7 +348,13 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_2" {
         "ec2:DescribeVpnGateways",
         "ec2:GetEbsDefaultKmsKeyId",
         "ec2:GetEbsEncryptionByDefault",
+        "ec2:GetIpamPoolAllocations",
+        "ec2:GetIpamResourceCidrs",
         "ec2:GetManagedPrefixListEntries",
+        "ec2:GetTransitGatewayPrefixListReferences",
+        "ec2:GetTransitGatewayRouteTableAssociations",
+        "ec2:GetTransitGatewayRouteTablePropagations",
+        "ec2:SearchTransitGatewayRoutes",
         "ecr:DescribeImages",
         "ecr:DescribeImageScanFindings",
         "ecr:DescribeRepositories",
@@ -422,27 +437,7 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_2" {
         "globalaccelerator:ListEndpointGroups",
         "globalaccelerator:ListListeners",
         "globalaccelerator:ListTagsForResource",
-        "glue:GetConnection",
-        "glue:GetConnections",
-        "glue:GetDatabase",
-        "glue:GetDatabases",
-        "glue:GetDataCatalogEncryptionSettings",
-        "glue:GetDevEndpoint",
-        "glue:GetDevEndpoints",
-        "glue:GetJob",
-        "glue:GetResourcePolicy",
-        "glue:GetSecurityConfigurations",
-        "glue:GetTags",
-        "glue:ListJobs",
-        "glue:ListSessions",
-        "grafana:DescribeWorkspace",
-        "grafana:ListWorkspaces",
-        "guardduty:DescribeOrganizationConfiguration",
-        "guardduty:DescribePublishingDestination",
-        "guardduty:GetDetector",
-        "guardduty:GetFindings",
-        "guardduty:ListDetectors",
-        "guardduty:ListFindings"
+        "glue:GetConnection"
       ]
     }
   ]
@@ -465,6 +460,28 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_3" {
       "Effect": "Allow",
       "Resource": "*",
       "Action": [
+        "glue:GetConnections",
+        "glue:GetDatabase",
+        "glue:GetDatabases",
+        "glue:GetDataCatalogEncryptionSettings",
+        "glue:GetDevEndpoint",
+        "glue:GetDevEndpoints",
+        "glue:GetJob",
+        "glue:GetResourcePolicy",
+        "glue:GetSecurityConfigurations",
+        "glue:GetTags",
+        "glue:ListJobs",
+        "glue:ListSessions",
+        "grafana:DescribeWorkspace",
+        "grafana:ListWorkspaces",
+        "guardduty:DescribeOrganizationConfiguration",
+        "guardduty:DescribePublishingDestination",
+        "guardduty:GetDetector",
+        "guardduty:GetFindings",
+        "guardduty:GetMalwareProtectionPlan",
+        "guardduty:ListDetectors",
+        "guardduty:ListFindings",
+        "guardduty:ListMalwareProtectionPlans",
         "guardduty:ListOrganizationAdminAccounts",
         "guardduty:ListPublishingDestinations",
         "health:DescribeAffectedEntities",
@@ -592,6 +609,7 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_3" {
         "neptune:DescribeDBInstances",
         "network-firewall:DescribeFirewall",
         "network-firewall:DescribeFirewallPolicy",
+        "network-firewall:DescribeLoggingConfiguration",
         "network-firewall:DescribeRuleGroup",
         "network-firewall:ListFirewallPolicies",
         "network-firewall:ListFirewalls",
@@ -616,6 +634,8 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_3" {
         "organizations:DescribePolicy",
         "organizations:ListAccounts",
         "organizations:ListChildren",
+        "organizations:ListDelegatedAdministrators",
+        "organizations:ListDelegatedServicesForAccount",
         "organizations:ListPolicies",
         "organizations:ListRoots",
         "organizations:ListTagsForResource",
@@ -639,7 +659,29 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_3" {
         "quicksight:DescribeIpRestriction",
         "quicksight:DescribeKeyRegistration",
         "quicksight:DescribeVpcConnection",
-        "quicksight:ListCustomPermissions",
+        "quicksight:ListCustomPermissions"
+      ]
+    }
+  ]
+}
+EOF
+}
+
+resource "aws_iam_role_policy_attachment" "jupiterone_security_audit_policy_attachment_3" {
+  role       = "${ aws_iam_role.jupiterone.name }"
+  policy_arn = "${ aws_iam_policy.jupiterone_security_audit_policy_3.arn }"
+}
+
+resource "aws_iam_policy" "jupiterone_security_audit_policy_4" {
+  name = "JupiterOneSecurityAudit4"
+  policy = <<EOF
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Resource": "*",
+      "Action": [
         "quicksight:ListDashboards",
         "quicksight:ListDataSets",
         "quicksight:ListDataSources",
@@ -664,29 +706,7 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_3" {
         "rds:DescribeDBProxyTargetGroups",
         "rds:DescribeDBProxyTargets",
         "rds:DescribeDBSnapshots",
-        "rds:DescribeDBSubnetGroups"
-      ]
-    }
-  ]
-}
-EOF
-}
-
-resource "aws_iam_role_policy_attachment" "jupiterone_security_audit_policy_attachment_3" {
-  role       = "${ aws_iam_role.jupiterone.name }"
-  policy_arn = "${ aws_iam_policy.jupiterone_security_audit_policy_3.arn }"
-}
-
-resource "aws_iam_policy" "jupiterone_security_audit_policy_4" {
-  name = "JupiterOneSecurityAudit4"
-  policy = <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Resource": "*",
-      "Action": [
+        "rds:DescribeDBSubnetGroups",
         "rds:DescribeOptionGroups",
         "redshift-serverless:ListEndpointAccess",
         "redshift-serverless:ListNamespaces",
@@ -711,8 +731,10 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_4" {
         "rolesanywhere:ListProfiles",
         "rolesanywhere:ListTagsForResource",
         "rolesanywhere:ListTrustAnchors",
+        "route53:GetDNSSEC",
         "route53:GetHostedZone",
         "route53:ListHostedZones",
+        "route53:ListQueryLoggingConfigs",
         "route53:ListResourceRecordSets",
         "route53domains:GetDomainDetail",
         "route53domains:ListDomains",
@@ -722,6 +744,15 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_4" {
         "route53profiles:ListProfileResourceAssociations",
         "route53profiles:ListProfiles",
         "route53profiles:ListTagsForResource",
+        "route53resolver:GetFirewallConfig",
+        "route53resolver:ListFirewallDomainLists",
+        "route53resolver:ListFirewallRuleGroupAssociations",
+        "route53resolver:ListFirewallRuleGroups",
+        "route53resolver:ListFirewallRules",
+        "route53resolver:ListResolverEndpointIpAddresses",
+        "route53resolver:ListResolverEndpoints",
+        "route53resolver:ListResolverQueryLogConfigAssociations",
+        "route53resolver:ListResolverQueryLogConfigs",
         "route53resolver:ListResolverRuleAssociations",
         "route53resolver:ListResolverRules",
         "route53resolver:ListTagsForResource",
@@ -836,7 +867,29 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_4" {
         "ssm:DescribeDocumentPermission",
         "ssm:DescribeInstanceInformation",
         "ssm:DescribeInstancePatchStates",
-        "ssm:DescribeParameters",
+        "ssm:DescribeParameters"
+      ]
+    }
+  ]
+}
+EOF
+}
+
+resource "aws_iam_role_policy_attachment" "jupiterone_security_audit_policy_attachment_4" {
+  role       = "${ aws_iam_role.jupiterone.name }"
+  policy_arn = "${ aws_iam_policy.jupiterone_security_audit_policy_4.arn }"
+}
+
+resource "aws_iam_policy" "jupiterone_security_audit_policy_5" {
+  name = "JupiterOneSecurityAudit5"
+  policy = <<EOF
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Resource": "*",
+      "Action": [
         "ssm:DescribePatchBaselines",
         "ssm:DescribePatchGroups",
         "ssm:DescribePatchGroupState",
@@ -874,29 +927,7 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_4" {
         "storagegateway:ListTapePools",
         "storagegateway:ListTapes",
         "storagegateway:ListVolumes",
-        "tag:GetResources"
-      ]
-    }
-  ]
-}
-EOF
-}
-
-resource "aws_iam_role_policy_attachment" "jupiterone_security_audit_policy_attachment_4" {
-  role       = "${ aws_iam_role.jupiterone.name }"
-  policy_arn = "${ aws_iam_policy.jupiterone_security_audit_policy_4.arn }"
-}
-
-resource "aws_iam_policy" "jupiterone_security_audit_policy_5" {
-  name = "JupiterOneSecurityAudit5"
-  policy = <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Resource": "*",
-      "Action": [
+        "tag:GetResources",
         "transfer:DescribeServer",
         "transfer:ListServers",
         "transfer:ListTagsForResource",
