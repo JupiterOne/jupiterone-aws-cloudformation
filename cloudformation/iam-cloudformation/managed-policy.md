@@ -1,4 +1,4 @@
-## Managed Policy Statement
+## Managed Policy Statement 1
 
 ```json
 {
@@ -96,6 +96,9 @@
         "ec2:Describe*",
         "ec2:Get*",
         "ec2:GetIpam*",
+        "ec2:ListImagesInRecycleBin",
+        "ec2:ListSnapshotsInRecycleBin",
+        "ec2:ListVolumesInRecycleBin",
         "ec2:Search*",
         "ecr:Describe*",
         "ecr:Get*",
@@ -191,6 +194,9 @@
         "quicksight:List*",
         "ram:Get*",
         "ram:List*",
+        "rbin:GetRule",
+        "rbin:ListRules",
+        "rbin:ListTagsForResource",
         "rds:Describe*",
         "redshift-serverless:List*",
         "redshift:Describe*",
@@ -212,6 +218,13 @@
         "route53resolver:List*",
         "s3:Get*",
         "s3:List*",
+        "s3vectors:GetIndex",
+        "s3vectors:GetVectorBucket",
+        "s3vectors:GetVectorBucketLogging",
+        "s3vectors:GetVectorBucketPolicy",
+        "s3vectors:ListIndexes",
+        "s3vectors:ListTagsForResource",
+        "s3vectors:ListVectorBuckets",
         "sagemaker:Describe*",
         "sagemaker:List*",
         "secretsmanager:Describe*",
@@ -265,7 +278,28 @@
         "states:List*",
         "storagegateway:Describe*",
         "storagegateway:List*",
-        "tag:Get*",
+        "tag:Get*"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["apigateway:GET"],
+      "Resource": ["arn:aws:apigateway:*::/*"]
+    }
+  ]
+}
+```
+
+## Managed Policy Statement 2
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Resource": "*",
+      "Action": [
         "transfer:Describe*",
         "transfer:List*",
         "vpc-lattice:List*",
@@ -277,11 +311,6 @@
         "xray:Get*",
         "xray:List*"
       ]
-    },
-    {
-      "Effect": "Allow",
-      "Action": ["apigateway:GET"],
-      "Resource": ["arn:aws:apigateway:*::/*"]
     }
   ]
 }

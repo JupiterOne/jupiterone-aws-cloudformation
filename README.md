@@ -276,27 +276,33 @@ From your AWS Management Console, perform the following steps:
 
 5.  Leave **Require MFA** unchecked and click **Next: Permissions**.
 
-6.  Click **Create Policy**, select the **JSON** tab, and enter the document content found here: [Link to Additional Permissions Policy](cloudformation/iam-cloudformation/managed-policy.md)
+6.  Click **Create Policy**, select the **JSON** tab, and enter the content of
+    the first statement found here: [Link to Additional Permissions Policy](cloudformation/iam-cloudformation/managed-policy.md)
 
 7.  Click **Review Policy** and verify the permissions.
 
 8.  Enter `JupiterOneSecurityAudit` as the **Name** and click **Create Policy**.
 
-9.  Return to the **Create Role** tab in your browser. Click the Policy table's
+9.  The document is split into numbered statements because one IAM managed
+    policy holds at most 6,144 characters. Repeat steps 6 to 8 for each
+    remaining statement, naming the policies `JupiterOneSecurityAudit2`,
+    `JupiterOneSecurityAudit3`, and so on.
+
+10. Return to the **Create Role** tab in your browser. Click the Policy table's
     **Refresh Icon**.
 
-10. In the Policy search box, search for `SecurityAudit`. Select both
-    `SecurityAudit` and `JupiterOneSecurityAudit` policies. [SecurityAudit][1]
-    is an AWS-managed IAM policy.
+11. In the Policy search box, search for `SecurityAudit`. Select
+    `SecurityAudit` and every `JupiterOneSecurityAudit` policy you created.
+    [SecurityAudit][1] is an AWS-managed IAM policy.
 
-11. With both policies selected, click **Next: Review**.
+12. With the policies selected, click **Next: Review**.
 
-12. Enter `JupiterOne` as the **Role Name**, and optionally, enter a description
+13. Enter `JupiterOne` as the **Role Name**, and optionally, enter a description
     for the Role.
 
-13. Click **Create Role**.
+14. Click **Create Role**.
 
-14. In the list of Roles, search for and select the newly created `JupiterOne`
+15. In the list of Roles, search for and select the newly created `JupiterOne`
     role, and copy the **Role ARN**. It should be in a format that looks like
     `arn:aws:iam::<your_aws_account_id>:role/JupiterOne`.
 
