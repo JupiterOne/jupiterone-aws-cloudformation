@@ -72,18 +72,24 @@ export async function syncTemplates(
     },
     {
       dir: 'cloudformation/iam-cloudformation',
-      template: buildAdditionalTemplate(perms),
+      template: buildAdditionalTemplate(perms, {
+        policySizeLimit: opts.policySizeLimit,
+      }),
       markdown: 'single',
       terraform: { principal: 'role', partition: 'aws' },
     },
     {
       // Same policy as iam-cloudformation; only the role/policy naming differs.
       dir: 'cloudformation/iam-cloudformation-organization',
-      template: buildOrganizationTemplate(perms),
+      template: buildOrganizationTemplate(perms, {
+        policySizeLimit: opts.policySizeLimit,
+      }),
     },
     {
       dir: 'cloudformation/iam-cloudformation-govcloud',
-      template: buildGovCloudTemplate(perms),
+      template: buildGovCloudTemplate(perms, {
+        policySizeLimit: opts.policySizeLimit,
+      }),
       markdown: 'single',
       terraform: { principal: 'user', partition: 'aws-us-gov' },
     },

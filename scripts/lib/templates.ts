@@ -179,12 +179,16 @@ export function buildDetailedTemplate(
   };
 }
 
-function buildWildcardPolicyDocument(
+/**
+ * Wildcard policy documents, split across as many managed policies as the
+ * 6,144-char limit needs. The first document keeps the historical layout: the
+ * `Resource: "*"` action statement first, then the resource-scoped statements.
+ */
+function buildWildcardPolicyDocuments(
   perms: ExtractedPermissions,
   partition: 'aws' | 'aws-us-gov',
-): PolicyDocument {
-  const statements: PolicyStatement[] = [];
-
+  opts: BuildOptions = {},
+): PolicyDocument[] {
   // Steps that only declare exact `permissions[]` (no `roles[]` wildcard)
   // would otherwise be missing here and work only with the detailed template.
   const actions = [
@@ -192,27 +196,60 @@ function buildWildcardPolicyDocument(
     ...actionsNotCoveredByWildcards(perms.exactActions, perms.wildcardActions),
   ].sort((a, b) => a.localeCompare(b));
 
-  if (actions.length > 0) {
-    statements.push({
-      Effect: 'Allow',
-      Resource: '*',
-      Action: actions,
-    });
-  }
-
   // The wildcard templates carry the broad-ARN form of resource-scoped
   // permissions (declared via per-step `roles[]`). The detailed template uses
   // `resourcePermissions` instead.
-  if (perms.wildcardResourcePermissions.length > 0) {
-    statements.push(
-      ...rewriteArnPartition(
-        buildWildcardResourceStatements(perms.wildcardResourcePermissions),
-        partition,
-      ),
-    );
+  const resourceStatements = rewriteArnPartition(
+    buildWildcardResourceStatements(perms.wildcardResourcePermissions),
+    partition,
+  );
+
+  if (actions.length === 0) {
+    return resourceStatements.length > 0
+      ? [{ Version: '2012-10-17', Statement: resourceStatements }]
+      : [];
   }
 
-  return { Version: '2012-10-17', Statement: statements };
+  const policies = partitionIntoPolicies({
+    actions,
+    seedStatements: resourceStatements,
+    limit: opts.policySizeLimit,
+  });
+
+  // Reordering statements doesn't change the serialized size.
+  const [first] = policies;
+  first.Statement = [
+    ...first.Statement.slice(resourceStatements.length),
+    ...first.Statement.slice(0, resourceStatements.length),
+  ];
+  return policies;
+}
+
+/**
+ * One `AWS::IAM::ManagedPolicy` per document: `JupiterOneSecurityAuditPolicy`,
+ * `JupiterOneSecurityAuditPolicy2`, ... so the first keeps its existing
+ * logical id and name and a stack update only adds the new ones.
+ */
+function wildcardPolicyResources(
+  documents: PolicyDocument[],
+  policyName: (suffix: string) => unknown,
+): { resources: Record<string, CloudFormationResource>; refs: unknown[] } {
+  const resources: Record<string, CloudFormationResource> = {};
+  const refs: unknown[] = [];
+  documents.forEach((doc, idx) => {
+    const suffix = idx === 0 ? '' : String(idx + 1);
+    const resourceName = `JupiterOneSecurityAuditPolicy${suffix}`;
+    const resource = managedPolicyResource('JupiterOneSecurityAudit', doc);
+    resources[resourceName] = {
+      ...resource,
+      Properties: {
+        ...resource.Properties,
+        ManagedPolicyName: policyName(suffix),
+      },
+    };
+    refs.push({ Ref: resourceName });
+  });
+  return { resources, refs };
 }
 
 /**
@@ -220,16 +257,17 @@ function buildWildcardPolicyDocument(
  */
 export function buildAdditionalTemplate(
   perms: ExtractedPermissions,
+  opts: BuildOptions = {},
 ): CloudFormationTemplate {
-  const document = buildWildcardPolicyDocument(perms, 'aws');
+  const policies = wildcardPolicyResources(
+    buildWildcardPolicyDocuments(perms, 'aws', opts),
+    (suffix) => `JupiterOneSecurityAudit${suffix}`,
+  );
   const resources: Record<string, CloudFormationResource> = {
-    JupiterOneSecurityAuditPolicy: managedPolicyResource(
-      'JupiterOneSecurityAudit',
-      document,
-    ),
+    ...policies.resources,
     JupiterOneRole: roleResource([
       'arn:aws:iam::aws:policy/SecurityAudit',
-      { Ref: 'JupiterOneSecurityAuditPolicy' },
+      ...policies.refs,
     ]),
   };
   return {
@@ -273,15 +311,17 @@ const ORGANIZATION_ROLE_NAME_PARAMETER = {
  */
 export function buildOrganizationTemplate(
   perms: ExtractedPermissions,
+  opts: BuildOptions = {},
 ): CloudFormationTemplate {
-  const document = buildWildcardPolicyDocument(perms, 'aws');
-  const policy = managedPolicyResource(
-    'JupiterOneSecurityAudit',
-    document,
+  const policies = wildcardPolicyResources(
+    buildWildcardPolicyDocuments(perms, 'aws', opts),
+    (suffix) => ({
+      'Fn::Sub': `\${JupiterOneRoleName}-SecurityAudit${suffix}`,
+    }),
   );
   const role = roleResource([
     'arn:aws:iam::aws:policy/SecurityAudit',
-    { Ref: 'JupiterOneSecurityAuditPolicy' },
+    ...policies.refs,
   ]);
   return {
     AWSTemplateFormatVersion: '2010-09-09',
@@ -320,15 +360,7 @@ export function buildOrganizationTemplate(
       JupiterOneRoleName: ORGANIZATION_ROLE_NAME_PARAMETER,
     },
     Resources: {
-      JupiterOneSecurityAuditPolicy: {
-        ...policy,
-        Properties: {
-          ...policy.Properties,
-          ManagedPolicyName: {
-            'Fn::Sub': '${JupiterOneRoleName}-SecurityAudit',
-          },
-        },
-      },
+      ...policies.resources,
       JupiterOneRole: {
         ...role,
         Properties: {
@@ -352,19 +384,20 @@ export function buildOrganizationTemplate(
  */
 export function buildGovCloudTemplate(
   perms: ExtractedPermissions,
+  opts: BuildOptions = {},
 ): CloudFormationTemplate {
-  const document = buildWildcardPolicyDocument(perms, 'aws-us-gov');
+  const policies = wildcardPolicyResources(
+    buildWildcardPolicyDocuments(perms, 'aws-us-gov', opts),
+    (suffix) => `JupiterOneSecurityAudit${suffix}`,
+  );
   const resources: Record<string, CloudFormationResource> = {
-    JupiterOneSecurityAuditPolicy: managedPolicyResource(
-      'JupiterOneSecurityAudit',
-      document,
-    ),
+    ...policies.resources,
     JupiterOneAccessUser: {
       Type: 'AWS::IAM::User',
       Properties: {
         ManagedPolicyArns: [
           'arn:aws-us-gov:iam::aws:policy/SecurityAudit',
-          { Ref: 'JupiterOneSecurityAuditPolicy' },
+          ...policies.refs,
         ],
         UserName: 'JupiterOneAccessUser',
       },

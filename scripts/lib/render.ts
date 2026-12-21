@@ -64,9 +64,9 @@ function extractPolicyDocuments(template: CloudFormationTemplate): {
 
 export interface MarkdownOptions {
   /**
-   * `single` matches `iam-cloudformation/managed-policy.md` (one block, no
-   * numbering). `multi` matches `iam-cloudformation-detailed/managed-policy.md`
-   * with a top-level header and per-statement numbered blocks.
+   * `single` matches `iam-cloudformation/managed-policy.md` (no header; one
+   * unnumbered block, or numbered blocks once the policy is split). `multi`
+   * matches `iam-cloudformation-detailed/managed-policy.md` with a top-level header and per-statement numbered blocks.
    */
   layout: 'single' | 'multi';
 }
@@ -85,15 +85,16 @@ export function renderManagedPolicyMarkdown(
       parts.push('```json\n' + policyToPrettyJson(p.document) + '\n```\n');
     });
   } else {
-    if (policies.length !== 1) {
-      throw new Error(
-        `single-layout markdown expects 1 managed policy, got ${policies.length}`,
+    // The wildcard policy outgrew one managed policy: number each block, as
+    // the detailed layout does, without its top-level header.
+    policies.forEach((p, idx) => {
+      parts.push(
+        policies.length === 1
+          ? '## Managed Policy Statement\n'
+          : `## Managed Policy Statement ${idx + 1}\n`,
       );
-    }
-    parts.push('## Managed Policy Statement\n');
-    parts.push(
-      '```json\n' + policyToPrettyJson(policies[0].document) + '\n```\n',
-    );
+      parts.push('```json\n' + policyToPrettyJson(p.document) + '\n```\n');
+    });
   }
 
   return parts.join('\n');

@@ -100,6 +100,9 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy" {
         "ec2:Describe*",
         "ec2:Get*",
         "ec2:GetIpam*",
+        "ec2:ListImagesInRecycleBin",
+        "ec2:ListSnapshotsInRecycleBin",
+        "ec2:ListVolumesInRecycleBin",
         "ec2:Search*",
         "ecr:Describe*",
         "ecr:Get*",
@@ -195,6 +198,9 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy" {
         "quicksight:List*",
         "ram:Get*",
         "ram:List*",
+        "rbin:GetRule",
+        "rbin:ListRules",
+        "rbin:ListTagsForResource",
         "rds:Describe*",
         "redshift-serverless:List*",
         "redshift:Describe*",
@@ -216,6 +222,13 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy" {
         "route53resolver:List*",
         "s3:Get*",
         "s3:List*",
+        "s3vectors:GetIndex",
+        "s3vectors:GetVectorBucket",
+        "s3vectors:GetVectorBucketLogging",
+        "s3vectors:GetVectorBucketPolicy",
+        "s3vectors:ListIndexes",
+        "s3vectors:ListTagsForResource",
+        "s3vectors:ListVectorBuckets",
         "sagemaker:Describe*",
         "sagemaker:List*",
         "secretsmanager:Describe*",
@@ -269,17 +282,7 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy" {
         "states:List*",
         "storagegateway:Describe*",
         "storagegateway:List*",
-        "tag:Get*",
-        "transfer:Describe*",
-        "transfer:List*",
-        "vpc-lattice:List*",
-        "waf:Get*",
-        "waf:List*",
-        "wafv2:Get*",
-        "wafv2:List*",
-        "workspaces:Describe*",
-        "xray:Get*",
-        "xray:List*"
+        "tag:Get*"
       ]
     },
     {
@@ -299,6 +302,38 @@ EOF
 resource "aws_iam_user_policy_attachment" "jupiterone_security_audit_policy_attachment" {
   user       = "${ aws_iam_user.jupiterone_access_user.name }"
   policy_arn = "${ aws_iam_policy.jupiterone_security_audit_policy.arn }"
+}
+
+resource "aws_iam_policy" "jupiterone_security_audit_policy_2" {
+  name = "JupiterOneSecurityAudit2"
+  policy = <<EOF
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Resource": "*",
+      "Action": [
+        "transfer:Describe*",
+        "transfer:List*",
+        "vpc-lattice:List*",
+        "waf:Get*",
+        "waf:List*",
+        "wafv2:Get*",
+        "wafv2:List*",
+        "workspaces:Describe*",
+        "xray:Get*",
+        "xray:List*"
+      ]
+    }
+  ]
+}
+EOF
+}
+
+resource "aws_iam_user_policy_attachment" "jupiterone_security_audit_policy_attachment_2" {
+  user       = "${ aws_iam_user.jupiterone_access_user.name }"
+  policy_arn = "${ aws_iam_policy.jupiterone_security_audit_policy_2.arn }"
 }
 
 resource "aws_iam_user" "jupiterone_access_user" {

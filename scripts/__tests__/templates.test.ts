@@ -277,3 +277,72 @@ describe('actionsNotCoveredByWildcards', () => {
     );
   });
 });
+
+describe('wildcard templates over the policy size limit', () => {
+  // The fixture's wildcard policy is ~260 chars: 200 forces a split.
+  const limit = 200;
+  const builders = [
+    ['additional', buildAdditionalTemplate],
+    ['organization', buildOrganizationTemplate],
+    ['govcloud', buildGovCloudTemplate],
+  ] as const;
+
+  for (const [name, build] of builders) {
+    it(`splits the ${name} policy and attaches every part`, () => {
+      const t = build(perms, { policySizeLimit: limit });
+      const policies = managedPolicies(t);
+      assert.ok(
+        policies.length > 1,
+        `expected a split, got ${policies.length}`,
+      );
+      assert.deepEqual(
+        policies.map(([logicalId]) => logicalId),
+        policies.map((_, idx) =>
+          idx === 0
+            ? 'JupiterOneSecurityAuditPolicy'
+            : `JupiterOneSecurityAuditPolicy${idx + 1}`,
+        ),
+      );
+      for (const [, resource] of policies) {
+        const doc = resource.Properties?.PolicyDocument as PolicyDocument;
+        assert.ok(policyDocumentSize(doc) <= limit);
+      }
+
+      const principal =
+        t.Resources.JupiterOneRole ?? t.Resources.JupiterOneAccessUser;
+      const arns = principal.Properties?.ManagedPolicyArns as unknown[];
+      for (const [logicalId] of policies) {
+        assert.ok(
+          arns.some(
+            (a) => JSON.stringify(a) === JSON.stringify({ Ref: logicalId }),
+          ),
+          `${logicalId} is not attached`,
+        );
+      }
+
+      const unsplit = managedPolicies(build(perms))[0][1].Properties
+        ?.PolicyDocument as PolicyDocument;
+      const flatten = (docs: PolicyDocument[]) =>
+        docs
+          .flatMap((d) => d.Statement)
+          .flatMap((s) => (Array.isArray(s.Action) ? s.Action : [s.Action]))
+          .sort();
+      assert.deepEqual(
+        flatten(
+          policies.map(
+            ([, r]) => r.Properties?.PolicyDocument as PolicyDocument,
+          ),
+        ),
+        flatten([unsplit]),
+      );
+    });
+  }
+
+  it('gives each organization policy a name derived from the role name', () => {
+    const t = buildOrganizationTemplate(perms, { policySizeLimit: limit });
+    assert.deepEqual(
+      t.Resources.JupiterOneSecurityAuditPolicy2.Properties?.ManagedPolicyName,
+      { 'Fn::Sub': '${JupiterOneRoleName}-SecurityAudit2' },
+    );
+  });
+});

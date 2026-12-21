@@ -329,6 +329,7 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_2" {
         "ec2:DescribeSnapshotAttribute",
         "ec2:DescribeSnapshots",
         "ec2:DescribeSubnets",
+        "ec2:DescribeTags",
         "ec2:DescribeTransitGatewayAttachments",
         "ec2:DescribeTransitGatewayRouteTables",
         "ec2:DescribeTransitGateways",
@@ -354,6 +355,9 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_2" {
         "ec2:GetTransitGatewayPrefixListReferences",
         "ec2:GetTransitGatewayRouteTableAssociations",
         "ec2:GetTransitGatewayRouteTablePropagations",
+        "ec2:ListImagesInRecycleBin",
+        "ec2:ListSnapshotsInRecycleBin",
+        "ec2:ListVolumesInRecycleBin",
         "ec2:SearchTransitGatewayRoutes",
         "ecr:DescribeImages",
         "ecr:DescribeImageScanFindings",
@@ -433,11 +437,7 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_2" {
         "globalaccelerator:ListAccelerators",
         "globalaccelerator:ListCustomRoutingAccelerators",
         "globalaccelerator:ListCustomRoutingEndpointGroups",
-        "globalaccelerator:ListCustomRoutingListeners",
-        "globalaccelerator:ListEndpointGroups",
-        "globalaccelerator:ListListeners",
-        "globalaccelerator:ListTagsForResource",
-        "glue:GetConnection"
+        "globalaccelerator:ListCustomRoutingListeners"
       ]
     }
   ]
@@ -460,6 +460,10 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_3" {
       "Effect": "Allow",
       "Resource": "*",
       "Action": [
+        "globalaccelerator:ListEndpointGroups",
+        "globalaccelerator:ListListeners",
+        "globalaccelerator:ListTagsForResource",
+        "glue:GetConnection",
         "glue:GetConnections",
         "glue:GetDatabase",
         "glue:GetDatabases",
@@ -656,10 +660,7 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_3" {
         "quicksight:DescribeDashboardPermissions",
         "quicksight:DescribeDataSet",
         "quicksight:DescribeDataSource",
-        "quicksight:DescribeIpRestriction",
-        "quicksight:DescribeKeyRegistration",
-        "quicksight:DescribeVpcConnection",
-        "quicksight:ListCustomPermissions"
+        "quicksight:DescribeIpRestriction"
       ]
     }
   ]
@@ -682,6 +683,9 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_4" {
       "Effect": "Allow",
       "Resource": "*",
       "Action": [
+        "quicksight:DescribeKeyRegistration",
+        "quicksight:DescribeVpcConnection",
+        "quicksight:ListCustomPermissions",
         "quicksight:ListDashboards",
         "quicksight:ListDataSets",
         "quicksight:ListDataSources",
@@ -695,6 +699,9 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_4" {
         "ram:GetResourceShareInvitations",
         "ram:GetResourceShares",
         "ram:ListResources",
+        "rbin:GetRule",
+        "rbin:ListRules",
+        "rbin:ListTagsForResource",
         "rds:DescribeDBClusterParameterGroups",
         "rds:DescribeDBClusterParameters",
         "rds:DescribeDBClusters",
@@ -775,6 +782,13 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_4" {
         "s3:GetReplicationConfiguration",
         "s3:ListAccessPoints",
         "s3:ListAllMyBuckets",
+        "s3vectors:GetIndex",
+        "s3vectors:GetVectorBucket",
+        "s3vectors:GetVectorBucketLogging",
+        "s3vectors:GetVectorBucketPolicy",
+        "s3vectors:ListIndexes",
+        "s3vectors:ListTagsForResource",
+        "s3vectors:ListVectorBuckets",
         "sagemaker:DescribeDomain",
         "sagemaker:DescribeEndpoint",
         "sagemaker:DescribeEndpointConfig",
@@ -853,21 +867,7 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_4" {
         "shield:ListResourcesInProtectionGroup",
         "shield:ListTagsForResource",
         "signer:GetSigningProfile",
-        "signer:ListProfilePermissions",
-        "signer:ListSigningJobs",
-        "signer:ListSigningProfiles",
-        "sns:GetSubscriptionAttributes",
-        "sns:GetTopicAttributes",
-        "sns:ListSubscriptions",
-        "sns:ListTagsForResource",
-        "sns:ListTopics",
-        "sqs:GetQueueAttributes",
-        "sqs:ListQueues",
-        "sqs:ListQueueTags",
-        "ssm:DescribeDocumentPermission",
-        "ssm:DescribeInstanceInformation",
-        "ssm:DescribeInstancePatchStates",
-        "ssm:DescribeParameters"
+        "signer:ListProfilePermissions"
       ]
     }
   ]
@@ -890,6 +890,21 @@ resource "aws_iam_policy" "jupiterone_security_audit_policy_5" {
       "Effect": "Allow",
       "Resource": "*",
       "Action": [
+        "signer:ListSigningJobs",
+        "signer:ListSigningProfiles",
+        "sns:GetSubscriptionAttributes",
+        "sns:GetTopicAttributes",
+        "sns:ListSubscriptions",
+        "sns:ListTagsForResource",
+        "sns:ListTopics",
+        "sqs:GetQueueAttributes",
+        "sqs:ListQueues",
+        "sqs:ListQueueTags",
+        "ssm:DescribeDocumentPermission",
+        "ssm:DescribeInstanceInformation",
+        "ssm:DescribeInstancePatches",
+        "ssm:DescribeInstancePatchStates",
+        "ssm:DescribeParameters",
         "ssm:DescribePatchBaselines",
         "ssm:DescribePatchGroups",
         "ssm:DescribePatchGroupState",
